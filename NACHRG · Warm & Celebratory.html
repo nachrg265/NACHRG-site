@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NACHRG · Warm & Celebratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="warm-base.css" />
+  <link rel="stylesheet" href="warm-pages.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <script src="../shared/data.js"></script>
+  <script src="../shared/router.js"></script>
+  <script src="pages.js"></script>
+  <script>
+    NACHRG_ROUTER.init({
+      Layout: NACHRG_WARM.Layout,
+      Pages:  NACHRG_WARM.Pages,
+      mount:  "#root",
+    });
+  </script>
+</body>
+</html>

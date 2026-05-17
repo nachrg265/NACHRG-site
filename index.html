@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NACHRG · Three Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #16243d;
+      --bg:     #f6efe1;
+      --cream:  #fff8e8;
+      --line:   #c9b890;
+      --gold:   #b08a3e;
+      --serif:  "Cormorant Garamond", Georgia, serif;
+      --sans:   "Inter", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans); color: var(--ink); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { width: min(1300px, 92vw); margin-inline: auto; }
+
+    /* Header */
+    .head { padding: 3rem 0 0; }
+    .head__brand {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;
+    }
+    .head__mark {
+      height: 64px; aspect-ratio: 1482 / 844;
+      background: #fff; padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+    }
+    .head__mark img { width: 100%; height: 100%; object-fit: contain; }
+    .head__name {
+      font-family: var(--serif); font-weight: 500; font-size: 1.5rem;
+      letter-spacing: .02em;
+    }
+    .head__tag {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(22,36,61,.6); margin-top: .15rem;
+    }
+    .lead {
+      max-width: 880px;
+      display: grid; grid-template-columns: auto 1fr; gap: 2.5rem;
+      padding-bottom: 3rem; border-bottom: 1px solid var(--line);
+      align-items: end;
+    }
+    .lead__eyebrow {
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); border-top: 1px solid var(--gold); padding-top: .6rem;
+      min-width: 220px;
+    }
+    h1 {
+      font-family: var(--serif); font-weight: 500; font-style: italic;
+      font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.02;
+      margin: 0 0 1rem; letter-spacing: -.01em;
+    }
+    h1 strong { font-style: normal; font-weight: 500; }
+    .lead p {
+      font-size: 1.05rem; color: rgba(22,36,61,.7); line-height: 1.6;
+      max-width: 56ch; margin: 0;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      padding: 3rem 0 4rem;
+    }
+    .card {
+      background: var(--cream); display: flex; flex-direction: column;
+      text-decoration: none; color: var(--ink);
+      transition: transform .15s, box-shadow .15s;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(22,36,61,.12); }
+    .card__num {
+      font-family: var(--serif); font-style: italic; font-size: 1.1rem;
+      color: var(--gold); padding: 1.2rem 1.5rem .5rem;
+    }
+    .card__preview {
+      position: relative; aspect-ratio: 16/11; overflow: hidden;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .card__body { padding: 1.5rem 1.5rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
+    .card__title {
+      font-family: var(--serif); font-weight: 500;
+      font-size: 1.9rem; line-height: 1.05; margin: 0 0 .5rem;
+      letter-spacing: -.01em;
+    }
+    .card__sub {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .card__desc { color: rgba(22,36,61,.7); margin: 0 0 1.5rem; font-size: .95rem; line-height: 1.55; flex: 1; }
+    .swatches { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+    .sw { width: 28px; height: 28px; border-radius: 50%; }
+    .card__open {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .76rem; letter-spacing: .18em; text-transform: uppercase;
+      font-weight: 600;
+      padding: .8rem 1.2rem; background: var(--ink); color: var(--cream);
+      border-radius: 999px; align-self: flex-start;
+    }
+    .card:hover .card__open { background: var(--gold); }
+
+    /* Preview tiles (CSS-only schematic) */
+    /* Heritage */
+    .pv-heritage { background: #f6efe1; }
+    .pv-heritage::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, transparent 6px, #16243d 6px, #16243d 7px, transparent 7px) 0 0/100% 100% no-repeat,
+        linear-gradient(180deg, transparent 13px, #c9b890 13px, #c9b890 14px, transparent 14px) 0 0/100% 100% no-repeat;
+    }
+    .pv-heritage__inner {
+      position: absolute; inset: 30px 25px 20px 25px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px;
+    }
+    .pv-heritage__plate {
+      background: #16243d; color: #f6efe1; padding: 12px; aspect-ratio: 3/4;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; font-family: var(--serif);
+    }
+    .pv-heritage__plate small { font-size: 6px; letter-spacing: .3em; color: #b08a3e; }
+    .pv-heritage__plate strong { font-size: 1.6rem; font-style: italic; line-height: 1; margin-top: 6px; font-weight: 500; }
+    .pv-heritage__plate em { font-size: .55rem; color: #b08a3e; letter-spacing: .15em; font-style: normal; margin-top: 4px; }
+    .pv-heritage__text {
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .pv-heritage__h {
+      font-family: var(--serif); font-style: italic; font-size: 1.5rem;
+      color: #16243d; line-height: .95; font-weight: 500;
+    }
+    .pv-heritage__h em { color: #7e5f23; font-style: italic; }
+    .pv-heritage__h2 {
+      font-family: var(--serif); font-style: normal; font-size: 1.5rem;
+      color: #16243d; line-height: .95; font-weight: 500;
+    }
+    .pv-heritage__lede {
+      font-family: var(--serif); font-style: italic; font-size: 8px; color: rgba(22,36,61,.7);
+      margin-top: 4px; line-height: 1.4;
+    }
+    .pv-heritage__btn {
+      align-self: flex-start; background: #16243d; color: #f6efe1;
+      font-size: 6px; padding: 4px 8px; letter-spacing: .15em; text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Warm */
+    .pv-warm { background: #2b3da8; overflow: hidden; }
+    .pv-warm::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 88% 12%, #f0b51b 0 36px, transparent 36px),
+        radial-gradient(circle at 8% 82%, #d23a2c 0 48px, transparent 48px),
+        radial-gradient(circle at 75% 88%, #2f8a4a 0 28px, transparent 28px);
+    }
+    .pv-warm__band {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: #f0b51b; padding: 6px 0; text-align: center;
+      font-family: var(--serif); font-weight: 600; font-size: 7px; letter-spacing: .25em;
+      color: #1d2030; white-space: nowrap; overflow: hidden;
+    }
+    .pv-warm__inner {
+      position: absolute; inset: 20px 20px 30px 20px; color: #fff8e8;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .pv-warm__kicker {
+      font-size: 6px; letter-spacing: .25em; text-transform: uppercase; color: #f0b51b;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 4px;
+    }
+    .pv-warm__kicker::before { content: "●"; color: #fff8e8; }
+    .pv-warm__h {
+      font-family: var(--serif); font-weight: 500; font-size: 1.8rem;
+      line-height: .9; letter-spacing: -.02em;
+    }
+    .pv-warm__h em { color: #f0b51b; font-style: italic; }
+    .pv-warm__pills { display: flex; gap: 4px; margin-top: 8px; }
+    .pv-warm__pill {
+      font-size: 6px; padding: 3px 6px; border-radius: 999px;
+      background: #f0b51b; color: #1d2030; font-weight: 700;
+    }
+    .pv-warm__pill--ghost { background: transparent; border: 1px solid #fff8e8; color: #fff8e8; }
+
+    /* Editorial */
+    .pv-edit { background: #f4ede0; }
+    .pv-edit::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, transparent calc(100% - 6px), #1a1a1a calc(100% - 6px), #1a1a1a calc(100% - 5px), transparent calc(100% - 5px)),
+        linear-gradient(180deg, transparent 22px, #1a1a1a 22px, #1a1a1a 23px, transparent 23px),
+        linear-gradient(180deg, transparent 44px, #1a1a1a 44px, #1a1a1a 45px, transparent 45px);
+    }
+    .pv-edit__top {
+      position: absolute; top: 6px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pv-edit__brand {
+      font-family: "IBM Plex Mono", monospace; font-size: 6px; letter-spacing: .2em;
+      color: #1a1a1a;
+    }
+    .pv-edit__nav {
+      display: flex; gap: 8px;
+      font-family: "IBM Plex Mono", monospace; font-size: 5px; letter-spacing: .15em;
+      color: rgba(26,26,26,.6); text-transform: uppercase;
+      position: absolute; top: 28px; left: 16px; right: 16px;
+    }
+    .pv-edit__nav span:first-child { color: #7a2a1f; }
+    .pv-edit__inner {
+      position: absolute; inset: 56px 16px 16px 16px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;
+    }
+    .pv-edit__text { display: flex; flex-direction: column; gap: 4px; }
+    .pv-edit__kicker {
+      font-family: "IBM Plex Mono", monospace; font-size: 5px; letter-spacing: .25em;
+      color: #7a2a1f; text-transform: uppercase;
+    }
+    .pv-edit__h {
+      font-family: var(--serif); font-size: 1.9rem; line-height: .95;
+      letter-spacing: -.025em; color: #1a1a1a; font-weight: 500;
+    }
+    .pv-edit__h em { font-style: italic; color: #7a2a1f; }
+    .pv-edit__lede {
+      font-family: var(--serif); font-style: italic; font-size: 7px; color: rgba(26,26,26,.6);
+      line-height: 1.4; margin-top: 4px;
+    }
+    .pv-edit__photo {
+      background:
+        radial-gradient(ellipse at 28% 32%, rgba(255,228,180,.22), transparent 55%),
+        linear-gradient(180deg, #2b1f12 0%, #5a4426 35%, #8b6e47 68%, #2b1f12 100%);
+      position: relative; overflow: hidden;
+    }
+    .pv-edit__photo::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, transparent 60%, rgba(15,10,5,.85) 60.5%, rgba(15,10,5,.85) 61.5%, transparent 62%) 18% 0/2px 100% no-repeat,
+        linear-gradient(to top, transparent 50%, rgba(15,10,5,.85) 50.5%, rgba(15,10,5,.85) 51.5%, transparent 52%) 36% 0/2px 100% no-repeat,
+        linear-gradient(to top, transparent 58%, rgba(15,10,5,.85) 58.5%, rgba(15,10,5,.85) 59.5%, transparent 60%) 60% 0/2px 100% no-repeat,
+        linear-gradient(to top, transparent 53%, rgba(15,10,5,.85) 53.5%, rgba(15,10,5,.85) 54.5%, transparent 55%) 82% 0/2px 100% no-repeat;
+    }
+
+    /* footnote */
+    .foot {
+      padding: 3rem 0 4rem; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 2rem; align-items: end;
+      flex-wrap: wrap;
+    }
+    .foot__note {
+      font-family: var(--serif); font-style: italic; color: rgba(22,36,61,.7);
+      max-width: 50ch; font-size: 1.05rem; line-height: 1.5; margin: 0;
+    }
+    .foot__legend {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(22,36,61,.5);
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .lead { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="head">
+      <div class="head__brand">
+        <div class="head__mark"><img src="assets/logo.jpeg" alt="NACHRG"/></div>
+        <div>
+          <div class="head__name">NACHRG</div>
+          <div class="head__tag">Newham · African Caribbean · Heritage</div>
+        </div>
+      </div>
+      <div class="lead">
+        <div class="lead__eyebrow">Three design directions</div>
+        <div>
+          <h1>Pick the <strong>voice</strong> that feels<br/>like <em>NACHRG</em>.</h1>
+          <p>Three full clickable prototypes of the same site — same content, same seven pages, three very different visual systems. Open each one, click around the navigation, fill in a form. Same data, three personalities.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="heritage/NACHRG · Heritage Archival.html">
+        <div class="card__num">Direction I</div>
+        <div class="card__preview pv-heritage">
+          <div class="pv-heritage__inner">
+            <div class="pv-heritage__text">
+              <div style="font-size: 6px; letter-spacing: .22em; color: #7e5f23; text-transform: uppercase; border-top: 1px solid #b08a3e; padding-top: 4px; align-self: flex-start;">Est. Newham</div>
+              <div class="pv-heritage__h2">New Stories.</div>
+              <div class="pv-heritage__h"><em>Shared</em> Heritage.</div>
+              <div class="pv-heritage__h2">Lasting Legacies.</div>
+              <div class="pv-heritage__lede">A community-led reference group rooted in Newham, surfacing untold histories.</div>
+              <div class="pv-heritage__btn">See events</div>
+            </div>
+            <div class="pv-heritage__plate">
+              <small>CURRENT</small>
+              <strong>Bittersweet</strong>
+              <em>Legacies of Sugar</em>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h2 class="card__title">Heritage Archival</h2>
+          <div class="card__sub">Navy · gold · cream</div>
+          <p class="card__desc">A library-card feel. Cormorant Garamond display, ornamental rules and a deep-navy poster plate. Quiet authority — like the catalogue of a permanent collection.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#16243d"></div>
+            <div class="sw" style="background:#b08a3e"></div>
+            <div class="sw" style="background:#f6efe1; border: 1px solid #c9b890;"></div>
+            <div class="sw" style="background:#8b3a2b"></div>
+          </div>
+          <span class="card__open">Open prototype →</span>
+        </div>
+      </a>
+
+      <a class="card" href="warm/NACHRG · Warm & Celebratory.html">
+        <div class="card__num">Direction II</div>
+        <div class="card__preview pv-warm">
+          <div class="pv-warm__inner">
+            <div class="pv-warm__kicker">Newham · East London</div>
+            <div class="pv-warm__h">New stories.</div>
+            <div class="pv-warm__h"><em>Shared</em> heritage.</div>
+            <div class="pv-warm__h">Lasting legacies.</div>
+            <div class="pv-warm__pills">
+              <span class="pv-warm__pill">This summer</span>
+              <span class="pv-warm__pill pv-warm__pill--ghost">About →</span>
+            </div>
+          </div>
+          <div class="pv-warm__band"><span>NEW STORIES · SHARED HERITAGE · LASTING LEGACIES</span></div>
+        </div>
+        <div class="card__body">
+          <h2 class="card__title">Warm &amp; Celebratory</h2>
+          <div class="card__sub">Indigo · sun · vermillion · leaf</div>
+          <p class="card__desc">The bird-logo palette turned up loud. Geometric tiles, color blocks, big pills. Festival-poster energy — community, joy, intergenerational warmth.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#2b3da8"></div>
+            <div class="sw" style="background:#f0b51b"></div>
+            <div class="sw" style="background:#d23a2c"></div>
+            <div class="sw" style="background:#2f8a4a"></div>
+          </div>
+          <span class="card__open">Open prototype →</span>
+        </div>
+      </a>
+
+      <a class="card" href="editorial/NACHRG · Editorial Museum.html">
+        <div class="card__num">Direction III</div>
+        <div class="card__preview pv-edit">
+          <div class="pv-edit__top">
+            <span class="pv-edit__brand">NACHRG</span>
+            <span class="pv-edit__brand">Est. 2023 · Newham</span>
+          </div>
+          <div class="pv-edit__nav">
+            <span>I About</span><span>II Events</span><span>III Past</span><span>IV Articles</span><span>V Resources</span>
+          </div>
+          <div class="pv-edit__inner">
+            <div class="pv-edit__text">
+              <div class="pv-edit__kicker">Issue 03 · Summer 2025</div>
+              <div class="pv-edit__h">New&nbsp;stories.</div>
+              <div class="pv-edit__h"><em>Shared</em>&nbsp;heritage.</div>
+              <div class="pv-edit__h">Lasting&nbsp;legacies.</div>
+              <div class="pv-edit__lede">Rooted in Newham, working with adults of African and Caribbean descent to surface untold histories.</div>
+            </div>
+            <div class="pv-edit__photo"></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h2 class="card__title">Editorial Museum</h2>
+          <div class="card__sub">Cream · ink · oxblood · plate-tone photography</div>
+          <p class="card__desc">Quiet, generous, photography-led. Playfair Display with IBM Plex Mono labels, archival rules, drop-caps, Roman numerals. Reads like a museum journal.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#f4ede0; border: 1px solid #c8bda3;"></div>
+            <div class="sw" style="background:#1a1a1a"></div>
+            <div class="sw" style="background:#7a2a1f"></div>
+            <div class="sw" style="background:#94703a"></div>
+          </div>
+          <span class="card__open">Open prototype →</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__note">Each prototype is a fully clickable site — every page reachable from the nav, every form working. Tell me which direction (or which parts of which) you'd like to refine, and we'll go deeper.</p>
+      <div class="foot__legend">© NACHRG · Three concepts</div>
+    </footer>
+  </div>
+</body>
+</html>
